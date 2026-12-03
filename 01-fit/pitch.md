@@ -1,48 +1,53 @@
 # Day-one pitch
 
 > Module 1 · Choose the Right Client and Pitch the Plan
-> Marlow, commercial onboarding. Your first meeting with the sponsor.
 
-You have chosen Marlow. Before anyone has mapped the desk, you pitch Dana Ruiz a first plan. You do not know enough yet, and that is normal: say what you know, what you would build, and what you still need to find out.
-
-Talk it through with your group, then write your own. Each person commits their own copy with the message `Pitch Marlow to Dana.` In Module 6 you compare this pitch with your finished dossier.
-
-Keep each part to a short paragraph, or one sketch. The whole pitch should take two minutes to present.
+Marlow, commercial onboarding. Your first meeting with the sponsor.
 
 ## 1. The problem or the use case
 
-What is broken, and the use case you would focus on first. Cite `marlow/engagement.md`.
-
-_____
+Marlow's loan files are taking too long to process and are being bounced back due to compliance issues. Issues include missing source documents, Vault files under the wrong legal entity, unresolved Screen status, and undisclosed related-party use of proceeds.
 
 ## 2. How the work is done today
 
-Who touches a file, and which systems hold what? One or two sentences. Cite `marlow/README.md` or `marlow/cast.md`.
+The request comes in, 
 
-_____
+The relationship manager starts a file. They collect the client's documents and draft a memo explaining the request. The documents get filed. They're stored in a system called Vault, under the correct legal entity.
+
+Compliance checks run. A screening system called Screen checks the client and connected parties. If the memo has gaps, they send it back.
+
+The pack goes to committee.
 
 ## 3. A rough system sketch
 
-Boxes and arrows: what the system reads, what it drafts, and where a person signs. Ask Claude Code for a Mermaid diagram and paste it below.
-
-_____
+```mermaid
+flowchart TD
+    A["Client's request for a facility"] --> C["System drafts a memo explaining the request"]
+    B["Documents needed"] --> C
+    C --> D["Relationship manager checks and approves the memo<br/>(Priya, for Harbor & Co)"]
+    D --> E["System files the documents and sends to compliance"]
+    E --> F{"Compliance checks"}
+    F -->|"Approved"| S["Relationship manager signs the pack for committee<br/>(Priya, for Harbor & Co)"]
+    S --> G["System sends the pack to the credit committee"]
+    G --> H["Credit committee"]
+    F -->|"Not approved, with the reason"| I["System learns from the reason and improves the file"]
+    I --> J["System tells the relationship manager why it was returned<br/>and what was improved"]
+    J --> K["Relationship manager approves again"]
+    K --> F
+```
 
 ## 4. How we will know it works
 
-What would you measure, on how many files, before Dana funds the pilot?
-
-_____
+15 consecutive files are ready in a median of 5 days or less while no file comes back from compliance for any of four reasons: a missing document, a document filed under the wrong company, an unresolved Screen check, or an undisclosed related-party use of the money.
 
 ## 5. What we don't know yet
 
-At least three open questions you would chase in week one.
-
-1. _____
-2. _____
-3. _____
+1. I would want to know where the 11-day clock starts and stops, and also what it includes.
+2. I would want to know from Priya what docs are needed from the client and what the most missed docs or info that cause her to have to follow up with the client or cause compliance to bounce back.
+3. I would want to know what compliance is looking for and examples of what failed and succeeded in the past so that we can train the system on what compliance wants.
 
 ## 6. The ask
 
-What you need from Dana, Sam and compliance in the first week.
-
-_____
+I need Dana to approve the slice and let me know when the 15 files start.
+I need Sam to show me the workflow and where the 11-day clock starts and stops.
+I need compliance to give me case examples of files that failed and succeeded in the last 6 months.
