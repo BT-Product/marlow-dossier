@@ -50,17 +50,68 @@ Things that my sketch missed include checking Atlas for owner, legal entity, and
 
 ## Steps
 
-- _____
+| Step | Mark | Why |
+|---|---|---|
+| 1 Reads the request | Automate (code) | Read only, no decision needed |
+| 2 Tells Dana about the request | Automate (code) | Dana is accountable for the committee slot (step 21), so she needs to know. It is just info being sent, so an email or chat can go to her |
+| 3 Checks Atlas | Automate (code) | Read only, no decision needed |
+| 4 Rereads email, does not ask who | Delete | Step 1 will catch the info |
+| 5 Checks covenant in Ledger | Automate (code) | Read only, no decision needed |
+| 6 Searches Vault for the waiver | Automate (code) | Read only. The system also checks under the former name in Atlas, and if there is a match, asks whether to move the file |
+| 7 Elena asks where the waiver is | Delete | The system searches under both names and tells the rep what it finds |
+| 8 Finds the waiver, does not move it | Human | Only a human can move the waiver (vault.md). The record does not say whether that can be the rep: ask Elena |
+| 9 Checks Screen | Automate (code) | Read only, no decision needed |
+| 10 Lina calls | Human | The rep needs to ask for Ortega Freight's governing and equity records to confirm the related party |
+| 11 Notes Lina's 30% and her Screen claim | Human | The rep needs to ask for Ortega Freight's governing and equity records to confirm the related party |
+| 12 Tells Elena the match is a different person | Delete | Not necessary. Elena checks via Northline |
+| 13 Deletes the Screen note | Delete | Not necessary. The rep won't write that in notes |
+| 14 Rereads the request, sees $600k to Ortega Freight | Delete | Step 1 will catch the info |
+| 15 Checks the financials | Automate (agent) | Agent because it needs to read the documents |
+| 16 Searches Vault for the Harbor Components pack | Automate (code) | Simple search request |
+| 17 Asks the client for the Harbor Components financials | Human | The rep needs to contact the client for documents |
+| 18 Starts the memo | Automate, by section (below) | The holes show in Memo from the start, so the team knows what is missing before the draft is written |
+| 18a Facility history | Automate (code) | Pulls information. Searches under the former name, which is already a field in Atlas, so it can say whether the waiver is missing or in the wrong place |
+| 18b Relationship and legal entity | Automate (code) | Pulls information, no decision needed |
+| 18c Document checklist | Automate (code) | No decision. Grabs the info from Vault and shows what is missing |
+| 18d Screen status | Automate (code) | Displays the Screen status |
+| 18e Use of proceeds | Automate (agent), human in the loop | Agent because it needs to read the request email and know what to look for. A human may need to ask the client for more documents |
+| 18f Recommendation | Human | Sits blank until Priya writes it |
+| 19 Rechecks Screen | Delete | The Screen status section (18d) shows it |
+| 20 Rechecks Vault for the pack | Automate (code) | The system checks whether the subsidiary pack has been received |
+| 21 Sees the committee slot is not confirmed | Automate (code) | Read only, no decision needed |
+| 22 Back to the memo | Human | The rep cleans up the draft and edits the wording |
+| 23 Sends the memo to Elena | Human | The rep sends the memo to compliance |
+| 24 Elena reviews | Human | Compliance signs off |
+| 25 Signs the memo | Human | The rep signs off |
+| 26 Writes the minute | Human | Ruth writes the minute into Memo after the committee sits |
+| 27 Books the new limit | Human | A decision that is not easily reversible without losing trust with Harbor |
 
 ## Scores
 
 A tick means the step scores high on that question.
 
-_____
+| Step | How often | What it costs today | How easily it’s fixed | Can you read the data | Who would use it | Highs |
+|---|---|---|---|---|---|---|
+| 1 Reads the request | ✓ | | ✓ | | | 2 |
+| 2 Tells Dana | ✓ | | ✓ | | ✓ | 3 |
+| 3 Checks Atlas | ✓ | | ✓ | ✓ | | 3 |
+| 5 Checks covenant | ✓ | | ✓ | ✓ | | 3 |
+| 6 Searches Vault for the waiver | | ✓ | ✓ | ✓ | | 3 |
+| 9 Checks Screen | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
+| 15 Checks the financials | ✓ | ✓ | | | | 2 |
+| 16 Searches Vault for the subsidiary pack | ✓ | ✓ | | ✓ | | 3 |
+| 18a Facility history | ✓ | ✓ | ✓ | ✓ | | 4 |
+| 18b Relationship and legal entity | ✓ | | ✓ | ✓ | | 3 |
+| 18c Document checklist | ✓ | ✓ | ✓ | ✓ | ✓ | 5 |
+| 18d Screen status | ✓ | ✓ | ✓ | ✓ | | 4 |
+| 18e Use of proceeds | ✓ | ✓ | | | | 2 |
+| 18 Writing the draft | ✓ | | ✓ | ✓ | | 3 |
+| 20 Watches for the pack | | ✓ | ✓ | ✓ | | 3 |
+| 21 Checks the committee slot | ✓ | | | | | 1 |
 
 ## The step to build first
 
-**_____**
+**18c Document checklist.** It addresses missing documents, and it will find the holes and present them to both the rep and staff.
 
 ## Success agreement
 
