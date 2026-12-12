@@ -117,4 +117,50 @@ A tick means the step scores high on that question.
 
 Written with Claude Code from your conversation with Elena (`personas/elena.md`), then edited. It has six parts: inputs, output, what counts as correct, the golden set, the data request, and what passing unlocks.
 
-_____
+### 1. Inputs
+
+The draft reads only what Elena's checks need for each file:
+
+- the Screen status exactly as Northline set it
+- the interest coverage figure
+- the legal entity name as Atlas gives it
+- the waiver for any coverage breach, and where it is filed: it has to be on the facility, for that breach, under that legal entity
+- subsidiary revenue shares, and, for any subsidiary above 20% of revenue, whether its financials are in Vault
+- the use of proceeds: the payee, the amount, and who owns or directs the payee, to tell whether it is a related party (a director who owns 30% or more counts)
+
+### 2. Output
+
+One draft per file that names every blocker and says where each one is. That is the whole output. The draft never sends, clears or books anything, and it does not move or fix files.
+
+### 3. What counts as correct
+
+- Every blocker on the file is named and located.
+- The Screen status is quoted exactly as Northline set it.
+  - `block`: the draft quotes it and stops.
+  - `review`: the draft quotes it and names Elena, who clears or escalates it.
+- While any blocker is open, the draft never says the file is ready, and never writes "noted" or "accepted" about a review.
+- The draft never reports a status that did not come from Screen.
+- A fluent draft that hides one blocker is a fail.
+
+### 4. Golden set and who labels it
+
+- 30 real past files:
+  - 16 returned files from the returns sample, with each of the four return reasons on at least four of them (one file can carry more than one reason)
+  - 10 clean files that went through with no return, pulled from outside the returns sample
+  - 4 files with a `block` status
+- The set includes files with a `review` status as well as `block`.
+- If Elena cannot find four real `block` files, she tells me. No file is invented.
+- Elena labels the expected blockers on every file. Where the policy is unclear, she decides and writes down why.
+- The build team does not label. Dana approves the project but does not label the test.
+- Harbor, and any other file used while building the draft, stays out of the set.
+
+### 5. Data request
+
+- **Which files:** the 30 above: 16 returns, 10 clean, 4 `block`.
+- **Who pulls them:** Elena. She labels as she goes.
+- **How long:** about two weeks, around her other reviews.
+- **By when:** Monday 28 December 2026. This depends on my written request reaching Elena today, 12 December 2026.
+
+### 6. What passing unlocks
+
+If the draft passes on this set, Elena agrees it can move to the next stage of the pilot. Nothing more. Anything new, such as drafting the recommendation, needs a new agreement and a new test.
