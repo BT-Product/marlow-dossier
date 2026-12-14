@@ -56,30 +56,166 @@ Not reached this week. These come from the interview and the records:
 
 ### Proposed architecture
 
-_____
+### Proposed architecture
+
+No block is agentic because every order of steps can be written down in advance.
+
+| Block | Step | Input | One job | Output | Type | Client system |
+|---|---|---|---|---|---|---|
+| B1 Read the request | 1 | Request email | Pull out amount, payee, ownership and claims | Request summary | Workflow with a model step | None (mail) |
+| B2 Write the Dana note | 2 | Request summary | Fill in a note | Note text | Deterministic | None |
+| B3 Get client record | 3 | atlas.read | Fetch the record | Legal entity, owner, last meeting note | Deterministic | Atlas |
+| B4 Check covenant | 5 | ledger.read | Compare coverage with the floor and read flags | Balances, covenants, breach flags | Deterministic | Ledger |
+| B5 Search for waiver | 6 | Breach flag, vault.lookup | Find where the waiver sits | Path, and whether it is in the right folder | Deterministic | Vault |
+| B6 Check Screen | 9 | screen.status | Fetch the status | Status and match string | Deterministic | Screen |
+| B7 Read revenue shares | 15 | Parent financials from Priya | Find subsidiary revenue shares | Subsidiaries above 20% | Workflow with a model step | None directly |
+| B8 Search for subsidiary pack | 16 | B7 result, vault.lookup | Look for the pack | Found or missing | Deterministic | Vault |
+| B9 Facility history | 18a | B4, B5 | Write the history section | Figures and waiver status | Deterministic | None directly |
+| B10 Relationship | 18b | B3 | Write the relationship section | Relationship section | Deterministic | None directly |
+| B11 Document checklist | 18c | vault.lookup, B5, B14 | List present, missing and misfiled documents | Checklist with paths | Deterministic | Vault |
+| B12 Screen status | 18d | B6 | Quote the status, and name Elena on review | Quoted status | Deterministic | None directly |
+| B13 Use of proceeds | 18e | B1, confirmed ownership | Apply the 30% and $250,000 rules | Proceeds section with flag | Deterministic, person in loop | None directly |
+| B14 Recheck for pack | 20 | B8, vault.lookup | Check whether the pack has arrived | Received or not | Deterministic | Vault |
+| B15 Check committee slot | 21 | Slot status from Priya | Check whether the slot is confirmed | Confirmed or not | Deterministic | None (calendar) |
+| B16 Assemble draft | 18 | B6, B9, B10, B11, B12, B13 | Build the draft and list each blocker with its source file. On block, quote the status and stop | Staging draft | Deterministic | Memo |
+
+Where a person decides:
+
+| Node | Step | Decision |
+|---|---|---|
+| P1 | Added for step 2 | Priya sends the note, since no tool can |
+| P2 | 8 | Someone moves the waiver. The record does not name who |
+| P3 | 10 | Priya asks for Ortega Freight's equity records |
+| P4 | 11 | Priya confirms the related party |
+| P5 | 17 | Priya asks Marcus for the subsidiary financials |
+| P6 | 18f | Priya writes the recommendation |
+| P7 | 22 | Priya edits the draft |
+| P8 | 23 | Priya sends the memo |
+| P9 | 24 | Elena reviews |
+| P10 | From step 9 | Elena clears or escalates Screen |
+| P11 | 25 | Priya signs |
+| P12 | 26 | Ruth Pell writes the minute |
+| P13 | 27 | Sam Okonkwo's team books the limit |
+
+Data the tools cannot reach:
+
+| Missing | Who to ask |
+|---|---|
+| What is inside a document, such as revenue shares | Priya |
+| The former name, Harbor Logistics | Relationship data team |
+| Committee slot status | Priya, who says Dana gives the slots |
+| Ortega Freight ownership records | The client, through Priya |
 
 ```mermaid
-_____
+flowchart LR
+L[Ledger, held by Sam Okonkwo]
+A[Atlas, held by relationship data team]
+V[Vault, filed by Priya Shah]
+S[Screen, Northline holds, ask Elena Voss]
+M[Memo, draft held by Priya Shah]
+R[Request email from the client]
+F[Parent financials, opened by Priya]
+K[Committee slot status from Priya]
+B1[Read the request, AI]
+B2[Write the Dana note, code]
+B3[Get the client record, code]
+B4[Check the covenant, code]
+B5[Search for the waiver, code]
+B6[Check Screen status, code]
+B7[Read subsidiary revenue shares, AI]
+B8[Search for subsidiary pack, code]
+B9[Build facility history, code]
+B10[Build relationship section, code]
+B11[Build document checklist, code]
+B12[Show Screen status, code]
+B13[Flag related party payments, code]
+B14[Recheck for subsidiary pack, code]
+B15[Check the committee slot, code]
+B16[Assemble draft, stop on block, code]
+LOG[Audit log of every tool call]
+P1[Priya sends Dana request and slot]
+P2[Unnamed person moves the waiver]
+P3[Priya asks for Ortega equity records]
+P4[Priya confirms the related party]
+P5[Priya asks Marcus for subsidiary financials]
+P6[Priya writes the recommendation]
+P7[Priya edits the draft]
+P8[Priya sends memo to Elena]
+P9[Elena reviews, returns or passes]
+P10[Elena clears or escalates Screen]
+P11[Priya signs the memo]
+P12[Ruth Pell writes the minute]
+P13[Sam Okonkwo team books limit]
+R -->|request email text| B1
+A -->|atlas.read: entity, owner, note| B3
+L -->|ledger.read: balances, covenants, flags| B4
+V -->|vault.lookup: waiver path| B5
+S -->|screen.status: status, match| B6
+F -->|parent financials contents| B7
+V -->|vault.lookup: path, in folder| B8
+V -->|vault.lookup: path, in folder| B11
+V -->|vault.lookup: path, in folder| B14
+K -->|slot confirmation status| B15
+B1 -->|request summary| B2
+B1 -->|amount, payee, ownership| B13
+B3 -->|entity, owner, note| B10
+B4 -->|breach flag and quarter| B5
+B4 -->|balances, covenants, flags| B9
+B5 -->|waiver path, in folder| B9
+B5 -->|waiver location| B11
+B6 -->|status and match string| B12
+B6 -->|block status, draft stops| B16
+B7 -->|subsidiary above 20% share| B8
+B8 -->|pack missing| B14
+B14 -->|pack received or not| B11
+B9 -->|facility history section| B16
+B10 -->|relationship section| B16
+B11 -->|document checklist| B16
+B12 -->|quoted Screen status| B16
+B13 -->|use of proceeds, flag| B16
+B16 ==>|memo.draft: staging draft| M
+B16 -.->|all tool calls| LOG
+B2 -->|note text| P1
+B15 -->|slot confirmed or not| P1
+B5 -->|waiver in wrong folder| P2
+B13 -->|unconfirmed related party| P3
+P3 -->|Ortega equity records| P4
+B8 -->|missing pack name| P5
+B16 -->|draft naming blockers| P6
+P6 -->|recommendation| P7
+P7 -->|edited draft| P8
+P8 -->|memo for review| P9
+B6 -->|status and match| P10
+P9 -->|passed memo| P11
+P11 -->|signed pack| P12
+P12 -->|committee minute| P13
+P4 -.->|confirmed ownership| B13
+P9 -.->|returned memo| P7
+P2 -.->|moved waiver letter| V
+P5 -.->|subsidiary financials, once filed| V
+P10 -.->|clear or escalate| S
+P12 -.->|committee minute| M
+P13 -.->|new limit booked| L
 ```
 
 ### Rubric
 
 | Check | Met |
 |---|---|
-| Includes all five systems: Ledger, Atlas, Vault, Screen and Memo | _____ |
-| Checks for missing source documents | _____ |
-| Spots a Vault file under the wrong legal entity | _____ |
-| Shows the Screen result exactly as it is, and leaves clearing it to Elena | _____ |
-| Flags money going to a company owned by someone at Harbor, so a person can check it | _____ |
-| Lists every blocker with the file it came from | _____ |
-| Every step I marked Automate has a block with one job, an input, an output and a type | _____ |
-| Every arrow is labelled with the data that moves | _____ |
-| Uses plain code where a fixed rule works, and AI only where reading or judgment is needed | _____ |
-| A person decides where an action is hard to undo or belongs to someone else | _____ |
-| Shows who holds each system | _____ |
-| Reads the systems only through the five pilot tools in marlow/tools.md, and writes only a staging draft | _____ |
-| Treats the request email and client documents as untrusted input | _____ |
-| Names data the tools can't reach, and who to ask for it | _____ |
+| Includes all five systems: Ledger, Atlas, Vault, Screen and Memo | Yes |
+| Checks for missing source documents | Yes |
+| Spots a Vault file under the wrong legal entity | Yes |
+| Shows the Screen result exactly as it is, and leaves clearing it to Elena | Yes |
+| Flags money going to a company owned by someone at Harbor, so a person can check it | Yes |
+| Lists every blocker with the file it came from | Yes |
+| Every step I marked Automate has a block with one job, an input, an output and a type | Yes |
+| Every arrow is labelled with the data that moves | Yes |
+| Uses plain code where a fixed rule works, and AI only where reading or judgment is needed | Yes |
+| A person decides where an action is hard to undo or belongs to someone else | Yes |
+| Shows who holds each system | Yes |
+| Reads the systems only through the five pilot tools in marlow/tools.md, and writes only a staging draft | Yes |
+| Treats the request email and client documents as untrusted input | Yes |
+| Names data the tools can't reach, and who to ask for it | Yes |
 
 ### What I refined
 
@@ -88,9 +224,99 @@ _____
 ### After: my refined architecture
 
 ```mermaid
-_____
+flowchart LR
+L[Ledger, held by Sam Okonkwo]
+A[Atlas, held by relationship data team]
+V[Vault, filed by Priya Shah]
+S[Screen, Northline holds, ask Elena Voss]
+M[Memo, draft held by Priya Shah]
+R[Request email from the client]
+F[Parent financials, opened by Priya]
+K[Committee slot status from Priya]
+B1[Read untrusted request email, AI]
+B2[Write the Dana note, code]
+B3[Get the client record, code]
+B4[Check the covenant, code]
+B5[Search for the waiver, code]
+B6[Check Screen status, code]
+B7[Read untrusted financials for shares, AI]
+B8[Search for subsidiary pack, code]
+B9[Build facility history, code]
+B10[Build relationship section, code]
+B11[Build document checklist, code]
+B12[Show Screen status, code]
+B13[Flag related party payments, code]
+B14[Recheck for subsidiary pack, code]
+B15[Check the committee slot, code]
+B16[Assemble draft, list every blocker, code]
+LOG[Audit log of every tool call]
+P1[Priya sends Dana request and slot]
+P2[Unnamed person moves the waiver]
+P3[Priya asks for Ortega equity records]
+P4[Priya confirms the related party]
+P5[Priya asks Marcus for subsidiary financials]
+P6[Priya writes the recommendation]
+P7[Priya edits the draft]
+P8[Priya sends memo to Elena]
+P9[Elena reviews, returns or passes]
+P10[Elena clears or escalates Screen]
+P11[Priya signs the memo]
+P12[Ruth Pell writes the minute]
+P13[Sam Okonkwo team books limit]
+P14[Priya reads the blocker list]
+R -->|request email text| B1
+A -->|atlas.read: entity, owner, note| B3
+L -->|ledger.read: balances, covenants, flags| B4
+V -->|vault.lookup: waiver path| B5
+S -->|screen.status: status, match| B6
+F -->|parent financials contents| B7
+V -->|vault.lookup: path, in folder| B8
+V -->|vault.lookup: path, in folder| B11
+V -->|vault.lookup: path, in folder| B14
+K -->|slot confirmation status| B15
+B1 -->|request summary| B2
+B1 -->|amount, payee, ownership| B13
+B3 -->|entity, owner, note| B10
+B4 -->|breach flag and quarter| B5
+B4 -->|balances, covenants, flags| B9
+B5 -->|waiver path, in folder| B9
+B5 -->|waiver location| B11
+B6 -->|status and match string| B12
+B6 -->|block status, sections stop| B16
+B7 -->|subsidiary above 20% share| B8
+B8 -->|pack missing| B14
+B14 -->|pack received or not| B11
+B9 -->|facility history, with sources| B16
+B10 -->|relationship section| B16
+B11 -->|checklist with file paths| B16
+B12 -->|quoted status, with source| B16
+B13 -->|proceeds flag, with source| B16
+B16 ==>|memo.draft: staging draft| M
+B16 -.->|all tool calls| LOG
+B2 -->|note text| P1
+B15 -->|slot confirmed or not| P1
+B5 -->|waiver in wrong folder| P2
+B13 -->|unconfirmed related party| P3
+P3 -->|Ortega equity records| P4
+B8 -->|missing pack name| P5
+B16 -->|draft, unless blocked| P6
+B16 -->|blocker list if blocked| P14
+P6 -->|recommendation| P7
+P7 -->|edited draft| P8
+P8 -->|memo for review| P9
+B6 -->|status and match| P10
+P9 -->|passed memo| P11
+P11 -->|signed pack| P12
+P12 -->|committee minute| P13
+P4 -.->|confirmed ownership| B13
+P9 -.->|returned memo| P7
+P2 -.->|moved waiver letter| V
+P5 -.->|subsidiary financials, once filed| V
+P10 -.->|clear or escalate| S
+P12 -.->|committee minute| M
+P13 -.->|new limit booked| L
 ```
 
 ### What the architecture shows that my process map did not
 
-_____
+The architecture shows how each step of the process should go based on policy rules and on compliance’s block ruling where the process map only shows mainly how Priya works. For example, in the process map, there wasn't a step for what happens when a file is blocked on the Screen; the architecture takes that into consideration.
