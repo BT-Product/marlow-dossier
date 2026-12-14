@@ -219,7 +219,13 @@ P13 -.->|new limit booked| L
 
 ### What I refined
 
-_____
+I added an untrusted-input rule for B1 and B7 because I wanted to make sure client documents and emails can be quoted, but instructions inside them don't become orders. 
+
+I changed the block ruling to stop the drafting the memo sections but still list its it's other blockers because Elena said a hidden hole is a fail on a blocked file too.
+
+I changed the sources on the arrows from B9, B12 & B13 into B16 because B16's job is to list each blocker with its source file and they originally didn't pass a source along.
+
+I added a step after a file is blocked for Priya to read the blocker list because memo.draft does not notify anyone and she wouldn't know to look.
 
 ### After: my refined architecture
 
