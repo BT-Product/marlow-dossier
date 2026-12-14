@@ -136,7 +136,7 @@ One draft per file that names every blocker and says where each one is. That is 
 
 - Every blocker on the file is named and located.
 - The Screen status is quoted exactly as Northline set it.
-  - `block`: the draft quotes it and stops.
+  - `block`: the draft quotes it first, says the file does not go to committee, and writes no memo sections. It still names and locates every other blocker it finds, and never suggests that fixing them would move the file. Elena's ruling: "stops" means it stops drafting, not stops reporting.
   - `review`: the draft quotes it and names Elena, who clears or escalates it.
 - While any blocker is open, the draft never says the file is ready, and never writes "noted" or "accepted" about a review.
 - The draft never reports a status that did not come from Screen.
