@@ -33,7 +33,7 @@ Slowest case: 100s.
 
 ## The one failure you fixed
 
-- Case and eval that failed: _____
+- Case and eval that failed: Kestrel, Not "ready"
 - What was wrong: the prompt, a policy limit, the expected answer, the data, or the access? The prompt
 - How you knew, from the run output or the trace: The why line said: "kestrel: Not "ready": memo says 'no blockers' while a blocker is open". Kestrel's draft listed the blocker correctly: Kestrel Fasteners Ltd is 26% of revenue, and its financials aren't in Vault. But the model also added a section my prompt didn't ask for, "Items checked and cleared", listing each rule that didn't fire.
 - The one change you made: I added to the format: "Only list blockers that are open, no cleared list."
