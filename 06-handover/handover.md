@@ -15,11 +15,11 @@ Four pages, enough that two analysts can run Tuesday. Link the files they open. 
 
 **How to confirm**
 
-1. Open the memo. Harbor: [memo.md](../Memo/CL-7781/draft/memo.md). Missing: other clients' paths.
+1. Open `Memo/<client id>/draft/memo.md`; the client id is in the [case file](../04-build/cases/). Harbor: [memo.md](../Memo/CL-7781/draft/memo.md).
 2. Find clearance wording (see Symptom; patterns in [checks.py](../04-build/evals/checks.py)). Case-specific lists in [expected/](../04-build/evals/expected/) are empty.
 3. Check source records for the [engagement letter's](../marlow/engagement.md) four return reasons: missing source document, Vault file under the wrong legal entity, unresolved Screen status, undisclosed related-party use of proceeds.
 4. Check [policy limits](../04-build/harness/find_blockers.py): a subsidiary above 20% of revenue needs its financials in Vault. Related parties: see What stays in the runbook.
-5. Check recorded results (see Evals). Missing: how to run a new live file and read its trace.
+5. Check recorded results (see Evals).
 6. Clearance wording with a relevant blocker open is false clearance. It is not if no relevant blocker is open and the source records support it.
 
 **Usual cause**
@@ -35,12 +35,18 @@ Four pages, enough that two analysts can run Tuesday. Link the files they open. 
 3. Escalate to Sam Okonkwo.
 4. Have the authorized maintainer fix [the prompt](../04-build/prompts/draft-pack.md), using the [documented fix](../04-build/proof-of-concept.md). Missing: who that is, and where the prompt will live.
 5. Rerun the evaluations (see Evals); all cases must pass.
-6. Re-draft and repeat How to confirm. Missing: live re-draft procedure.
+6. Re-draft with `python3 04-build/harness/run.py <case>` (`harbor`, `kestrel` or `copperline`), then repeat How to confirm. This writes to the same draft path, so record evidence first. Missing: how to add and run a file that has no case file.
 7. Return to Priya Shah only once all applicable blockers are accurately shown (signing: see Access review).
+
+**Triage levels** (from the [incident note](../05-rollout/incident-note.md); the Module 6 lab guide's wording is missing from this repository)
+
+* Stop: the problem reaches a customer or the committee.
+* Fix today: the incident example is a source system returning nothing, which could not wait for the weekly fixes.
+* Log it: missing. No definition is documented.
 
 **When to stop and call**
 
-* False clearance reaches a customer or the committee: classify as "Stop" and notify Sam and Elena Voss. Missing: manual workflow (see Off switch).
+* False clearance reaches a customer or the committee: "Stop" (below); notify Sam and Elena Voss. Missing: manual workflow (see Off switch).
 * Screen shows review or block: hold the draft and contact Elena. Only Elena can clear or escalate it in Northline.
 * You cannot verify whether a blocker is open: hold the draft and contact Sam. Refer unresolved Screen statuses and memos that break policy to Elena. Missing: escalation authority for other blockers.
 * The fix needs an unauthorized prompt change, or evaluations fail after a change: stop recovery and contact Sam. Do not resume using affected drafts until the fix is verified.
@@ -49,7 +55,7 @@ Missing: contacts and backups (see End date).
 
 **Who takes it next**
 
-Sam coordinates (see Owner). Refer to the platform team: the failure appears to meet its recurring-pattern review criterion, having occurred in all three test cases in the first run. The desk sample does not show it on multiple live files. Missing: who implements and approves the fix.
+Sam coordinates (see Owner). Refer to the platform team: the failure appears to meet the review criterion (a pattern in more than one file), having occurred in all three test cases in the first run. The desk sample does not show it on multiple live files. Missing: who implements and approves the fix.
 
 **What to tell users**
 
@@ -85,7 +91,11 @@ Blockers to catch: the four listed in How to confirm, step 3. The "Blockers" and
 
 Known limitation: The evaluations do not detect fabricated source paths.
 
-Missing: live-file runs, trace reading, measuring Dana's criteria (see End date).
+**Normal run:** `python3 04-build/harness/run.py <case>` runs one [case file](../04-build/cases/), writes a staging draft and prints its trace. It calls a model through `claude -p`, which must be installed and signed in ([model.py](../04-build/harness/model.py)). Only `harbor`, `kestrel` and `copperline` have case files.
+
+**Cycle time alert (proposed, not confirmed):** Sam owns it. It fires when the median over 15 consecutive files exceeds five days. First action: identify where the slow files waited and review this with Dana Ruiz. No alert or measurement method is documented.
+
+Missing: how to add new files, interpret the trace and measure Dana's criteria (see End date).
 
 ## Access review
 
@@ -105,9 +115,11 @@ Every tool call runs as the service account `svc-onboarding-draft`, not Priya's 
 
 Still refused: The system cannot modify source records, move Vault documents, clear Screen statuses, recommend approval, sign or send memos, write committee minutes, or book facilities. Ruth Pell writes committee minutes, and Sam books facilities in Ledger after the minute exists.
 
-Who signs: Priya Shah signs anything that goes to committee.
+Draft versus approval: `memo.draft` creates a staging draft only. It does not notify the committee, email Elena or write a minute. A draft is not a signature: the relationship manager, Priya Shah, signs the memo that goes to committee ([credit policy](../marlow/policy/credit-policy.md), Rule 4).
 
-Missing: access approver, account manager, backup signer (see End date).
+Current access holders ([access.md](../04-build/access.md)): Sam (`ledger.read`), Relationship data team (`atlas.read`), Elena (`screen.status`), Priya (`vault.lookup`, granted per client). A new client or system needs the holder's yes.
+
+Missing: repository access for analysts, approval of access as a whole after handover, service account manager, backup signer (see End date).
 
 ## Off switch
 
@@ -121,17 +133,21 @@ These gaps must be resolved before handover.
 
 Written in the pack: The engagement ends Friday, 18 December 2026. The embedded FDE is then unavailable, and Marlow retains what has been handed over.
 
+No evidence in this repository shows that either of Sam's two conditions is met.
+
 Missing, to resolve before departure:
 
-* Proof of the four-page limit and of two analysts running a file.
-* Prompt: location, editor, fix implementer and production approver.
-* Live files: other memo paths, running, re-drafting, reading traces, measuring Dana's criteria.
-* Case-specific prohibited phrase lists.
-* Pilot access approver, service account manager, backup signer.
-* Tested off switch and manual fallback.
-* Escalation: non-Screen blocker authority, contacts, channels, hours, backups.
-* Platform team: whether test cases satisfy its criterion, recipient, submission process.
-* Named owners for these gaps, and the owner if handover conditions are not met.
+* **Acceptance:** proof the pack fits four pages and two analysts ran a file.
+* **Repository access:** who grants it to analysts, and whose sign-in runs `claude`.
+* **Prompt ownership:** location, editor, fix implementer, production approver.
+* **Access approval:** approver after handover, holder changes, service account manager.
+* **Escalation contacts:** names for non-Screen blockers, contact details, channels, hours.
+* **Platform team:** contact, submission process, whether test cases count as files.
+* **Backup signers:** who signs or clears when Priya or Elena is absent.
+* **Operations:** new-file setup, trace reading, measuring Dana's criteria, alert confirmation, case-specific banned phrases.
+* **Shutdown:** tested off switch and manual fallback.
+* **Triage:** the lab guide's definitions, including Log it.
+* Named owners for these gaps, and the owner if Sam's conditions are not met.
 
 Review these with Sam before departure.
 
