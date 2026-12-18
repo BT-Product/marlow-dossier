@@ -38,8 +38,13 @@ Why these two: Sam is the onboarding operations lead and the designated system o
 3. Escalate to Sam.
 4. Have the authorized maintainer fix `04-build/prompts/draft-pack.md`.
 5. Run `python3 04-build/evals/run_evals.py`. All three cases must pass.
-6. Re-draft the file and confirm again. Missing: how to re-draft a live file.
+6. Re-draft with `python3 04-build/harness/run.py <case>` (`harbor`, `kestrel` or `copperline`) and confirm again. It writes to the same draft path, so record evidence first. Missing: how to add and run a file with no case file.
 7. Return the corrected draft to Priya.
+
+**Triage levels** (from `05-rollout/incident-note.md`; the lab guide's wording is missing from this repository)
+- Stop: the problem reaches a customer or the committee.
+- Fix today: the incident example is a source system returning nothing, which could not wait for the weekly fixes.
+- Log it: missing. No definition is documented.
 
 **When to stop and call**
 - It reached a customer or the committee: classify as "Stop," notify Sam and Elena.
@@ -50,6 +55,23 @@ Why these two: Sam is the onboarding operations lead and the designated system o
 **Who takes it next:** Sam coordinates. Refer to the platform team for review. Missing: the recipient, and who implements and approves the fix.
 
 **What to tell users:** "Hi Priya, we've identified an issue with the draft for [client name]. The memo states [wording], but the source records confirm that [blocker] remains open. Please do not rely on or forward it until it has been corrected and verified. I've escalated to Sam and will update you when I have more information."
+
+## Part 3: Monitoring, approval and open requirements
+
+**Cycle time:** Dana's threshold is a median of five days or less over 15 consecutive files. **Proposed, not confirmed:** Sam owns an alert when the median exceeds it. First action: identify where the slow files waited and review this with Dana Ruiz. No alert or measurement method is documented.
+
+**Draft versus approval:** `memo.draft` creates a staging draft only. It does not notify the committee, email Elena or write a minute. A draft is not a signature: Priya, the relationship manager, signs the memo that goes to committee.
+
+**Unresolved before Sam accepts ownership** (nothing in this repository shows either of his two conditions is met):
+- Acceptance: proof the pack fits four pages and two analysts ran a file.
+- Repository access: who grants it to analysts, and whose sign-in runs `claude`.
+- Prompt: location, editor, fix implementer and production approver.
+- Access: approver after handover, holder changes, service account manager.
+- Contacts: escalation names (including non-Screen blockers), channels, hours and the platform team.
+- Backup signers: who signs or clears when Priya or Elena is absent.
+- Operations: new-file setup, Vault correction, reading traces, measuring Dana's criteria, who marks a file ready for committee, case-specific banned phrases.
+- Shutdown: off switch and manual fallback.
+- Triage: the lab guide's definitions, including Log it.
 
 ## What I kept, and why
 
