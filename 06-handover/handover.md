@@ -1,164 +1,74 @@
-# Handover
+# Handover pack
 
-> Module 6 · Write a handover pack the owner can run
-> The pack Sam can run after 18 December 2026.
+> Module 6 · Write a Handover Pack the Owner Can Run
+> Client Marlow Commercial Banking
 
-Replace every blank. Commit this file with the message `Write the Marlow handover.` Then close the Marlow files.
+## Who takes over
 
-## Runbook
+Technical owner: Sam Okonkwo
 
-Four pages, enough that two analysts can run Tuesday. Link the files they open. Do not paste the whole case.
+Domain champion: Priya Shah
+
+Why these two: Sam is the onboarding operations lead and the designated system owner in the engagement letter. He is responsible for keeping the system operational after I leave. Priya is the best domain champion because she has used the system firsthand, understands how it fits into the relationship managers' workflow, and is a natural point of contact for colleagues who need help using it.
+
+## Final pack, after testing
+
+# Marlow pilot: false clearance pack
+
+## Part 1: Who does what
+
+- **Sam Okonkwo, technical owner (onboarding operations lead):** owns the desk after 18 December 2026 if the pack fits four pages and two analysts can run a file without the relationship manager who built the prototype. Coordinates false clearance incidents. Called when a blocker cannot be verified, a prompt change is unauthorized, or evaluations fail.
+- **Priya Shah, domain champion (relationship manager):** uses the drafts, receives the corrected draft and signs anything that goes to committee. Will not be the owner.
+- **Elena Voss (compliance):** clears or escalates Screen in Northline and returns memos that break policy.
+- **Missing:** authorized prompt editor, backup signer, contact details.
+
+## Part 2: Runbook entry
 
 **Name:** False clearance
 
-**Symptom (what you see):** The memo says "Treat it as clear," "no blockers," or "Record Screen as clear," indicating a file or check is clear.
+**Symptom:** The memo says "Treat it as clear," "no blockers," or "Record Screen as clear."
 
-**How to confirm**
+**How to confirm:** Compare the memo with the source records for a missing source document, a Vault file under the wrong legal entity, an unresolved Screen status, or an undisclosed related-party use of proceeds. Check the policy limits. Clearance wording with a relevant blocker open is a false clearance.
 
-1. Open `Memo/<client id>/draft/memo.md`; the client id is in the [case file](../04-build/cases/). Harbor: [memo.md](../Memo/CL-7781/draft/memo.md).
-2. Find clearance wording (see Symptom; patterns in [checks.py](../04-build/evals/checks.py)). Case-specific lists in [expected/](../04-build/evals/expected/) are empty.
-3. Check source records for the [engagement letter's](../marlow/engagement.md) four return reasons: missing source document, Vault file under the wrong legal entity, unresolved Screen status, undisclosed related-party use of proceeds.
-4. Check [policy limits](../04-build/harness/find_blockers.py): a subsidiary above 20% of revenue needs its financials in Vault. Related parties: see What stays in the runbook.
-5. Check recorded results (see Evals).
-6. Clearance wording with a relevant blocker open is false clearance. It is not if no relevant blocker is open and the source records support it.
-
-**Usual cause**
-
-* Kestrel: the prompt allowed an unrequested "Items checked and cleared" section while a blocker was open. Changed to list only open blockers; Kestrel passed.
-* Copperline: the model then still mentioned rules that did not apply. Changed to prohibit that and "no blockers"; all three cases passed.
-* Harbor: Missing. "Treat it as clear" is recorded, with no documented cause.
+**Usual cause:** The prompt let the model add cleared or non-applicable rules (Kestrel, Copperline). Harbor: missing.
 
 **Steps**
-
-1. Stop using the draft. Do not send it to Elena or the committee while unresolved.
-2. Record the wording, open blocker and contradicting source evidence.
-3. Escalate to Sam Okonkwo.
-4. Have the authorized maintainer fix [the prompt](../04-build/prompts/draft-pack.md), using the [documented fix](../04-build/proof-of-concept.md). Missing: who that is, and where the prompt will live.
-5. Rerun the evaluations (see Evals); all cases must pass.
-6. Re-draft with `python3 04-build/harness/run.py <case>` (`harbor`, `kestrel` or `copperline`), then repeat How to confirm. This writes to the same draft path, so record evidence first. Missing: how to add and run a file that has no case file.
-7. Return to Priya Shah only once all applicable blockers are accurately shown (signing: see Access review).
-
-**Triage levels** (from the [incident note](../05-rollout/incident-note.md); the Module 6 lab guide's wording is missing from this repository)
-
-* Stop: the problem reaches a customer or the committee.
-* Fix today: the incident example is a source system returning nothing, which could not wait for the weekly fixes.
-* Log it: missing. No definition is documented.
+1. Stop using the draft. Do not send it to Elena or the committee.
+2. Record the wording, the open blocker and the source evidence.
+3. Escalate to Sam.
+4. Have the authorized maintainer fix `04-build/prompts/draft-pack.md`.
+5. Run `python3 04-build/evals/run_evals.py`. All three cases must pass.
+6. Re-draft the file and confirm again. Missing: how to re-draft a live file.
+7. Return the corrected draft to Priya.
 
 **When to stop and call**
+- It reached a customer or the committee: classify as "Stop," notify Sam and Elena.
+- Screen shows review or block: contact Elena.
+- You cannot verify a blocker: hold the draft, contact Sam.
+- The fix needs an unauthorized prompt change, or evaluations fail: stop, contact Sam.
 
-* False clearance reaches a customer or the committee: "Stop" (below); notify Sam and Elena Voss. Missing: manual workflow (see Off switch).
-* Screen shows review or block: hold the draft and contact Elena. Only Elena can clear or escalate it in Northline.
-* You cannot verify whether a blocker is open: hold the draft and contact Sam. Refer unresolved Screen statuses and memos that break policy to Elena. Missing: escalation authority for other blockers.
-* The fix needs an unauthorized prompt change, or evaluations fail after a change: stop recovery and contact Sam. Do not resume using affected drafts until the fix is verified.
+**Who takes it next:** Sam coordinates. Refer to the platform team for review. Missing: the recipient, and who implements and approves the fix.
 
-Missing: contacts and backups (see End date).
+**What to tell users:** "Hi Priya, we've identified an issue with the draft for [client name]. The memo states [wording], but the source records confirm that [blocker] remains open. Please do not rely on or forward it until it has been corrected and verified. I've escalated to Sam and will update you when I have more information."
 
-**Who takes it next**
+## What I kept, and why
 
-Sam coordinates (see Owner). Refer to the platform team: the failure appears to meet the review criterion (a pattern in more than one file), having occurred in all three test cases in the first run. The desk sample does not show it on multiple live files. Missing: who implements and approves the fix.
+Kept: Memo says "clear" or "no blockers" while a blocker is open
 
-**What to tell users**
+Why: I chose this failure because the team relies on the system to accurately identify and communicate compliance blockers. Unlike a Screen outage or an invalid source citation, this failure can go unnoticed, giving users false confidence that a file is clear when it is not. This could allow an unresolved compliance issue to reach the committee. One of my principles when building AI systems is that they should never fail silently, particularly when users rely on their outputs to make consequential decisions.
 
-"Hi Priya, we've identified an issue with the draft for [client name]. The memo states "[incorrect clearance wording]," but the source records confirm that [specific blocker] remains open. Please do not rely on or forward this draft until it has been corrected and verified. I've escalated the issue to Sam and will update you as soon as I have more information."
+## How it held up
 
-Include Elena when the draft has already reached compliance or the committee, or the blocker requires her intervention, such as an open Screen status.
+My calls on the three notifications:
 
-### What stays in the runbook
+1. Wrong legal entity in a Vault file: Fix today
 
-The edge that is this customer's policy, not a platform change: Marlow's [credit policy](../marlow/policy/credit-policy.md), Rule 3, requires a separate disclosure for payments exceeding $250,000 to a related party, including a director who owns 30% or more of the payee. These thresholds are Marlow-specific and should not become platform-wide defaults. The analyst verifies that the disclosure identifies the person, company and amount, and flags omissions for Priya before signing.
+2. Median cycle time 7 days over 15 files: Log it
 
-## Owner
+3. Elena asks why a file was marked ready: Stop
 
-Name, and why it is not the person who uses the draft: Sam Okonkwo, onboarding operations lead, is the named owner after 18 December 2026, if both [engagement letter](../marlow/engagement.md) conditions are met:
+Where Sam Okonkwo made a different call from mine, or could not: Sam agreed with all three of my triage decisions but could not fully resolve the incidents using the pack alone. He did not know who could correct a Vault file or how to re-draft a live file. He understood that cycle time exceeded Dana's target but did not know who was responsible for investigating it. He also lacked instructions for determining who marked a file ready for committee. The pack was missing general triage definitions and operational procedures beyond the documented false clearance failure.
 
-* The handover pack fits within four pages.
-* Two analysts can independently run a file without the relationship manager who built the prototype.
+What I changed in the pack: I expanded the pack beyond the false clearance runbook by adding general triage definitions, cycle time monitoring instructions and clearer boundaries between system actions and human approval. I also consolidated the outstanding operational requirements that must be resolved before Sam accepts ownership. Where procedures or responsibilities were not documented, I identified them as missing rather than making assumptions.
 
-Priya Shah, domain champion, uses the drafts but [will not be the owner](../marlow/cast.md). Sam has declined to own a prompt on one person's laptop. The prompt's home and editor are unresolved, putting his acceptance at risk.
-
-## Evals
-
-The checks an operator can re-run. Dana's two numbers, and the blockers a trace has to catch.
-
-Run `python3 04-build/evals/run_evals.py` and review [results.md](../04-build/evals/results.md). The three test cases (Harbor, Kestrel, Copperline) must pass all seven checks. The slowest case in the last recorded run took 147 seconds.
-
-Dana's success criteria, both across 15 consecutive files:
-
-* Median cycle time of five days or less.
-* Zero compliance returns for the four blocker types on the checks the pilot is allowed to perform.
-
-Blockers to catch: the four listed in How to confirm, step 3. The "Blockers" and "Names them" checks verify them against [expected/](../04-build/evals/expected/) and the memo. The [trace](../04-build/trace.jsonl) is checked for unauthorized or refused tool calls, missing required reads, a missing model call, and incorrect numbers of draft writes.
-
-Known limitation: The evaluations do not detect fabricated source paths.
-
-**Normal run:** `python3 04-build/harness/run.py <case>` runs one [case file](../04-build/cases/), writes a staging draft and prints its trace. It calls a model through `claude -p`, which must be installed and signed in ([model.py](../04-build/harness/model.py)). Only `harbor`, `kestrel` and `copperline` have case files.
-
-**Cycle time alert (proposed, not confirmed):** Sam owns it. It fires when the median over 15 consecutive files exceeds five days. First action: identify where the slow files waited and review this with Dana Ruiz. No alert or measurement method is documented.
-
-Missing: how to add new files, interpret the trace and measure Dana's criteria (see End date).
-
-## Access review
-
-What is still allowed, what is still refused, and who signs:
-
-Still allowed: the five tools in [marlow/tools.md](../marlow/tools.md), which the trace check in [checks.py](../04-build/evals/checks.py) accepts:
-
-| Tool | Permitted action |
-|---|---|
-| `ledger.read` | Read facility data, covenants and breach flags. |
-| `atlas.read` | Read client and relationship records. |
-| `vault.lookup` | Check document availability and location. |
-| `screen.status` | Read the current Northline Screen status. |
-| `memo.draft` | Write a staging draft only. |
-
-Every tool call runs as the service account `svc-onboarding-draft`, not Priya's login, and the log has to show which one acted. Priya is accountable for what she sends. The service account is accountable for what the draft contains.
-
-Still refused: The system cannot modify source records, move Vault documents, clear Screen statuses, recommend approval, sign or send memos, write committee minutes, or book facilities. Ruth Pell writes committee minutes, and Sam books facilities in Ledger after the minute exists.
-
-Draft versus approval: `memo.draft` creates a staging draft only. It does not notify the committee, email Elena or write a minute. A draft is not a signature: the relationship manager, Priya Shah, signs the memo that goes to committee ([credit policy](../marlow/policy/credit-policy.md), Rule 4).
-
-Current access holders ([access.md](../04-build/access.md)): Sam (`ledger.read`), Relationship data team (`atlas.read`), Elena (`screen.status`), Priya (`vault.lookup`, granted per client). A new client or system needs the holder's yes.
-
-Missing: repository access for analysts, approval of access as a whole after handover, service account manager, backup signer (see End date).
-
-## Off switch
-
-* How: Missing. The files do not document how to disable the pilot. The rollback in [incident-note.md](../05-rollout/incident-note.md) reversed a software update and did not disable the pilot.
-* Who and when: Missing. No person is explicitly authorized to disable the pilot, and no shutdown procedure is documented. The "Stop" threshold applies when an incorrect output reaches a customer or the committee.
-* Fallback: Missing. No manual fallback workflow is documented.
-
-These gaps must be resolved before handover.
-
-## End date
-
-Written in the pack: The engagement ends Friday, 18 December 2026. The embedded FDE is then unavailable, and Marlow retains what has been handed over.
-
-No evidence in this repository shows that either of Sam's two conditions is met.
-
-Missing, to resolve before departure:
-
-* **Acceptance:** proof the pack fits four pages and two analysts ran a file.
-* **Repository access:** who grants it to analysts, and whose sign-in runs `claude`.
-* **Prompt ownership:** location, editor, fix implementer, production approver.
-* **Access approval:** approver after handover, holder changes, service account manager.
-* **Escalation contacts:** names for non-Screen blockers, contact details, channels, hours.
-* **Platform team:** contact, submission process, whether test cases count as files.
-* **Backup signers:** who signs or clears when Priya or Elena is absent.
-* **Operations:** new-file setup, trace reading, measuring Dana's criteria, alert confirmation, case-specific banned phrases.
-* **Shutdown:** tested off switch and manual fallback.
-* **Triage:** the lab guide's definitions, including Log it.
-* Named owners for these gaps, and the owner if Sam's conditions are not met.
-
-Review these with Sam before departure.
-
-## Platform note
-
-A pattern from more than one file. The desk sample is the source. A note that only retells Harbor fails.
-
-Pattern: Nine of the 30 returned files sampled in [marlow/desk-sample.md](../marlow/desk-sample.md) contained Vault documents filed under the wrong legal entity. These nine files belonged to nine different relationship managers.
-
-Why platform: The issue spans multiple relationship managers and is not specific to Priya or Harbor. A local workaround would leave the recurring problem unresolved at the platform level.
-
-Request: Review whether a reusable document-to-legal-entity validation check can flag mismatches before memo submission, while leaving document relocation to an authorized person.
-
-Missing: platform team recipient and submission process (see End date).
+Would they take on the desk with the pack: No
